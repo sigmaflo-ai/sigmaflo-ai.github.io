@@ -43,7 +43,7 @@ function buildOpenGraph(og: MetaDataOpenGraph): SEOProps['openGraph'] | undefine
 
   return {
     basic: {
-      title: title || METADATA?.title?.default || '',
+      title: og.title || title || METADATA?.title?.default || '',
       type: og.type || 'website',
       image: imageUrl,
       url: og.url,

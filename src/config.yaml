@@ -7,9 +7,9 @@ site:
 # Default SEO metadata
 metadata:
   title:
-    default: 'Automate your cash flow statement from the GL | Sigmaflo'
+    default: 'Sigmaflo | AI Finance Engineer: Your Workbooks, Automated'
     template: '%s | Sigmaflo'
-  description: 'Stop tracing disposals and capex through the GL by hand. Sigmaflo builds your cash flow statement from ledger transactions, with audit-ready support.'
+  description: 'Sigmaflo builds and runs the automations your finance team needs, from daily transactions to the close, with review, audit trails and controls built in.'
   robots:
     index: true
     follow: true

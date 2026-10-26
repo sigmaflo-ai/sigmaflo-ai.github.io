@@ -16,13 +16,14 @@ export const headerData = {
 };
 
 export const footerData = {
-  tagline: 'Cash flow statements, built from the GL.',
+  tagline: 'Your workbooks, automated.',
   links: [
     {
       title: 'Product',
       links: [
         { text: 'Problem', href: getPermalink('/#problem') },
         { text: 'How it works', href: getPermalink('/#solution') },
+        { text: 'What it automates', href: getPermalink('/#automates') },
       ],
     },
     {

@@ -66,6 +66,8 @@ export interface MetaDataImage {
 }
 
 export interface MetaDataOpenGraph {
+  /** Overrides the page title for `og:title` only. */
+  title?: string;
   url?: string;
   siteName?: string;
   images?: Array<MetaDataImage>;

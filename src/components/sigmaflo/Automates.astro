@@ -4,25 +4,28 @@ import CheckIcon from './CheckIcon.astro';
 import { BOOK_URL } from '~/navigation';
 ---
 
-<section class="sf-told" aria-labelledby="told-title">
+<section id="automates" class="sf-told" aria-labelledby="automates-title">
   <div class="sf-container sf-told-inner">
     <div class="sf-section-head">
-      <p class="sf-label"><Mark />You told us</p>
-      <h2 id="told-title" class="sf-h2">Built around the questions you already ask.</h2>
+      <p class="sf-label"><Mark />What it automates</p>
+      <h2 id="automates-title" class="sf-h2">From daily transactions to the close.</h2>
+      <p class="sf-lede">
+        Sigmaflo takes on the manual work across finance operations. Three of the workbooks it replaces, each traced
+        end to end.
+      </p>
     </div>
 
     <div class="sf-told-grid">
       <!-- 01 -->
       <article class="sf-told-card">
         <div class="sf-told-head">
-          <span class="sf-quote-mark" aria-hidden="true">“</span>
           <span class="sf-told-num">01</span>
         </div>
-        <h3>Capex hiding in AP</h3>
+        <h3>Daily transactions</h3>
         <div class="sf-told-rule"><Mark />Sigmaflo<span class="line"></span></div>
         <p>
-          Finds the equipment bills in AP and shows what was paid (investing) and what's still owed (non-cash), for you
-          to approve.
+          Codes bills and payments, splits what was paid from what is still owed, and clears suspense and clearing
+          accounts as they post. You approve the split.
         </p>
         <div class="sf-product">
           <div class="sf-mini" aria-label="Example: an equipment bill split into paid and unpaid">
@@ -40,12 +43,11 @@ import { BOOK_URL } from '~/navigation';
       <!-- 02 -->
       <article class="sf-told-card">
         <div class="sf-told-head">
-          <span class="sf-quote-mark" aria-hidden="true">“</span>
           <span class="sf-told-num">02</span>
         </div>
-        <h3>Disposals with no rollforward</h3>
+        <h3>Schedules and rollforwards</h3>
         <div class="sf-told-rule"><Mark />Sigmaflo<span class="line"></span></div>
-        <p>Traces each disposal through the GL, even when there's no fixed asset schedule you can rely on.</p>
+        <p>Builds fixed asset, lease, prepaid and accrual rollforwards from the ledger, and traces every addition, disposal and transfer.</p>
         <div class="sf-product">
           <div class="sf-mini tight" aria-label="Example: a forklift disposal traced through the GL">
             <div class="sf-mini-title">Disposal · Forklift <span class="sf-mono" style="font-size: 12px">FA-0192</span></div>
@@ -62,12 +64,11 @@ import { BOOK_URL } from '~/navigation';
       <!-- 03 -->
       <article class="sf-told-card">
         <div class="sf-told-head">
-          <span class="sf-quote-mark" aria-hidden="true">“</span>
           <span class="sf-told-num">03</span>
         </div>
-        <h3>Last quarter's judgment calls</h3>
+        <h3>Statements and the close</h3>
         <div class="sf-told-rule"><Mark />Sigmaflo<span class="line"></span></div>
-        <p>Remembers how you treated it and applies it again. If something changes, it tells you before you sign off.</p>
+        <p>Assembles the statement of cash flows, consolidation and flux commentary, applies last period's calls and tells you what changed before you sign off.</p>
         <div class="sf-product">
           <div class="sf-mini tight" aria-label="Example: a prior judgment applied again">
             <div class="sf-mini-row"><span><strong>Cash sitting at Stripe</strong></span><span class="sf-mono amt">186,420</span></div>

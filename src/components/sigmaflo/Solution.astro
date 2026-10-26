@@ -3,21 +3,25 @@ import Mark from './Mark.astro';
 import TraceDiagram from './TraceDiagram.astro';
 
 const steps = [
-  { n: '1', title: 'Read directly from your ERP', text: 'Sort and trace transactions into cash and non-cash.' },
+  {
+    n: '1',
+    title: 'Read directly from your ERP',
+    text: 'Transactions, balances and subledger detail, pulled as posted. Nothing is rekeyed.',
+  },
   {
     n: '2',
-    title: 'Build rollforwards',
-    text: 'Traces every activity to find the additions, disposals, transfers and adjustments in each account.',
+    title: 'Build the automation',
+    text: 'Turns the steps in your workbook into a run that repeats every period: coding, matching, rollforwards, tie-outs, statements.',
   },
   {
     n: '3',
-    title: 'Apply policies and judgments',
-    text: "Remembers and applies prior judgments. Flags for review when there's no precedent.",
+    title: 'Apply your policies and controls',
+    text: 'Remembers prior judgments, follows your approval rules and flags anything without precedent for review.',
   },
   {
     n: '4',
-    title: 'Finish and hand over',
-    text: 'An audit-ready package with lineage for every number, your comments and judgments, and full support.',
+    title: 'Explain and hand over',
+    text: 'Every number traced to its source, every decision logged, and the support saved for your reviewers and auditors.',
     final: true,
   },
 ];
@@ -27,8 +31,8 @@ const steps = [
   <div class="sf-container sf-section-inner">
     <div class="sf-section-head" style="max-width: 860px">
       <p class="sf-label"><Mark />The solution</p>
-      <h2 id="solution-title" class="sf-h2">Build your statement of cash flows with full support, without the digging</h2>
-      <p class="sf-solution-tag">Sigmaflo does the digging. You make the calls.</p>
+      <h2 id="solution-title" class="sf-h2">Sigmaflo builds the automation, runs it every period and shows its work</h2>
+      <p class="sf-solution-tag">Sigmaflo does the work. You make the calls.</p>
     </div>
 
     <div class="sf-solution-body">

@@ -6,13 +6,16 @@ import Hero from '~/components/sigmaflo/Hero.astro';
 import Problem from '~/components/sigmaflo/Problem.astro';
 import Spreadsheet from '~/components/sigmaflo/Spreadsheet.astro';
 import Solution from '~/components/sigmaflo/Solution.astro';
-import ToldUs from '~/components/sigmaflo/ToldUs.astro';
+import Automates from '~/components/sigmaflo/Automates.astro';
 import CoffeeCTA from '~/components/sigmaflo/CoffeeCTA.astro';
 import { LUMA_URL } from '~/navigation';
 
 const metadata = {
-  title: 'Automate your cash flow statement from the GL | Sigmaflo',
+  title: 'Sigmaflo | AI Finance Engineer: Your Workbooks, Automated',
   ignoreTitleTemplate: true,
+  description:
+    'Sigmaflo builds and runs the automations your finance team needs, from daily transactions to the close, with review, audit trails and controls built in.',
+  openGraph: { title: 'Sigmaflo: your workbooks, automated' },
 };
 ---
 
@@ -36,6 +39,6 @@ const metadata = {
   <Problem />
   <Spreadsheet />
   <Solution />
-  <ToldUs />
+  <Automates />
   <CoffeeCTA />
 </Layout>
