@@ -1,7 +1,6 @@
 import { getPermalink } from './utils/permalinks';
 
-export const BOOK_URL =
-  'https://calendar.google.com/appointments/schedules/AcZssZ3A41Nz7Tjh7PXhzDknB_5UbP9kVJf-s58JNnHXmTCsBg5ADYVkf6h-YNkrJvRnceaHiRs8SW6r';
+export const BOOK_URL = 'https://calendar.app.google/ZypybBNZpe1azEvb8';
 export const CONTACT_EMAIL = 'hello@sigmaflo.ai';
 
 export const headerData = {
