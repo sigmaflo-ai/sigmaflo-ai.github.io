@@ -1,0 +1,21 @@
+---
+import Mark from './Mark.astro';
+import { BOOK_URL, CONTACT_EMAIL } from '~/navigation';
+---
+
+<section id="demo" aria-labelledby="demo-title">
+  <div class="sf-container sf-cta-inner">
+    <div class="sf-cta-panel">
+      <p class="sf-label on-dark"><Mark />Book a demo</p>
+      <h2 id="demo-title" class="sf-h2">See your workbook automated.</h2>
+      <p class="sf-lede">
+        Bring one workbook from your close. In 15 minutes we'll walk through how Sigmaflo would build it, what review
+        looks like for your team, and what you would own at the end.
+      </p>
+      <div class="sf-actions" style="padding-top: 0">
+        <a href={BOOK_URL} target="_blank" rel="noopener" class="btn btn-on-dark">Book a demo</a>
+      </div>
+      <p class="sf-cta-note">Prefer email? <a href={`mailto:${CONTACT_EMAIL}`} style="color: inherit">{CONTACT_EMAIL}</a></p>
+    </div>
+  </div>
+</section>
