@@ -53,6 +53,7 @@ function buildOpenGraph(og: MetaDataOpenGraph): SEOProps['openGraph'] | undefine
       locale: og.locale,
       siteName: og.siteName,
     },
+    ...(og.type === 'article' && og.article ? { article: og.article } : {}),
     image: {
       url: imageUrl,
       width: firstImage?.width,
