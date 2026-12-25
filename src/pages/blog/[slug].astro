@@ -1,0 +1,236 @@
+---
+import { render } from 'astro:content';
+
+import Layout from '~/layouts/PageLayout.astro';
+import DemoCTA from '~/components/sigmaflo/DemoCTA.astro';
+
+import {
+  BLOG_TITLE,
+  ORGANIZATION_JSON_LD,
+  absoluteUrl,
+  formatDate,
+  getPostPath,
+  getPosts,
+  type BlogPost,
+} from '~/utils/blog';
+import { getPermalink } from '~/utils/permalinks';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+interface Props {
+  post: BlogPost;
+}
+
+const { post } = Astro.props;
+const { data } = post;
+const { Content, headings } = await render(post);
+
+// "On this page": the post's main sections, shown beside the article on wide screens.
+const FAQ_ID = 'post-faq-title';
+const sections = [
+  ...headings.filter((h) => h.depth === 2).map((h) => ({ id: h.slug, text: h.text })),
+  ...(data.faqs.length ? [{ id: FAQ_ID, text: 'Frequently asked questions' }] : []),
+];
+const showToc = sections.length >= 3;
+
+const url = absoluteUrl(getPostPath(post));
+const imageUrl = data.image ? absoluteUrl(data.image) : undefined;
+const published = data.pubDate.toISOString();
+const modified = (data.updatedDate ?? data.pubDate).toISOString();
+
+const metadata = {
+  title: data.title,
+  description: data.description,
+  openGraph: {
+    type: 'article',
+    ...(imageUrl ? { images: [{ url: imageUrl, width: 1200, height: 630 }] } : {}),
+    article: { publishedTime: published, modifiedTime: modified, authors: [data.author], tags: data.keywords },
+  },
+};
+
+const isOrgAuthor = data.author === ORGANIZATION_JSON_LD.name;
+
+const graph: Record<string, unknown>[] = [
+  ORGANIZATION_JSON_LD,
+  {
+    '@type': 'BlogPosting',
+    '@id': `${url}#post`,
+    mainEntityOfPage: url,
+    url,
+    headline: data.title,
+    description: data.description,
+    datePublished: published,
+    dateModified: modified,
+    inLanguage: 'en',
+    ...(imageUrl ? { image: imageUrl } : {}),
+    ...(data.keywords.length ? { keywords: data.keywords.join(', ') } : {}),
+    author: isOrgAuthor
+      ? { '@id': ORGANIZATION_JSON_LD['@id'] }
+      : {
+          '@type': 'Person',
+          name: data.author,
+          ...(data.authorTitle ? { jobTitle: data.authorTitle } : {}),
+          ...(data.authorUrl ? { url: data.authorUrl } : {}),
+          worksFor: { '@id': ORGANIZATION_JSON_LD['@id'] },
+        },
+    publisher: { '@id': ORGANIZATION_JSON_LD['@id'] },
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: absoluteUrl('/') },
+      { '@type': 'ListItem', position: 2, name: 'Blog', item: absoluteUrl('/blog') },
+      { '@type': 'ListItem', position: 3, name: data.title, item: url },
+    ],
+  },
+];
+
+if (data.faqs.length) {
+  graph.push({
+    '@type': 'FAQPage',
+    '@id': `${url}#faq`,
+    mainEntity: data.faqs.map((faq) => ({
+      '@type': 'Question',
+      name: faq.q,
+      acceptedAnswer: { '@type': 'Answer', text: faq.a },
+    })),
+  });
+}
+
+const jsonLd = { '@context': 'https://schema.org', '@graph': graph };
+---
+
+<Layout metadata={metadata}>
+  <Fragment slot="head">
+    <link rel="alternate" type="application/rss+xml" title={BLOG_TITLE} href="/rss.xml" />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    {data.draft && <meta name="robots" content="noindex" />}
+  </Fragment>
+
+  <article class="sf-post">
+    <header class="sf-post-header">
+      <div class="sf-container sf-post-header-inner">
+        <a class="sf-link sf-post-back" href={getPermalink('/blog')}>&larr; All posts</a>
+        <h1 class="sf-post-title">{data.title}</h1>
+        <p class="sf-post-meta">
+          <span>
+            By {data.authorUrl ? <a href={data.authorUrl} rel="author">{data.author}</a> : data.author}{
+              data.authorTitle && `, ${data.authorTitle}`
+            }
+          </span>
+          <span aria-hidden="true">·</span>
+          <time datetime={published}>{formatDate(data.pubDate)}</time>
+          {
+            data.updatedDate && (
+              <>
+                <span aria-hidden="true">·</span>
+                <span>
+                  Updated <time datetime={modified}>{formatDate(data.updatedDate)}</time>
+                </span>
+              </>
+            )
+          }
+          {data.draft && <span class="sf-post-draft">Draft</span>}
+        </p>
+      </div>
+    </header>
+
+    <div class="sf-post-layout">
+    <div class="sf-container sf-post-body">
+      <div class="sf-prose">
+        <Content />
+      </div>
+
+      {
+        data.faqs.length > 0 && (
+          <section class="sf-post-faq" aria-labelledby="post-faq-title">
+            <h2 id={FAQ_ID} class="sf-post-faq-title">
+              Frequently asked questions
+            </h2>
+            <div class="sf-faq-list">
+              {data.faqs.map((faq) => (
+                <details class="sf-faq-item">
+                  <summary>
+                    <span class="sf-faq-q">{faq.q}</span>
+                    <span class="sf-faq-icon" aria-hidden="true">
+                      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
+                        <path d="M8 2v12M2 8h12" />
+                      </svg>
+                    </span>
+                  </summary>
+                  <div class="sf-faq-answer">
+                    <p>{faq.a}</p>
+                  </div>
+                </details>
+              ))}
+            </div>
+          </section>
+        )
+      }
+    </div>
+
+    {
+      showToc && (
+        <aside class="sf-post-toc">
+          <nav aria-labelledby="post-toc-title" data-post-toc>
+            <p id="post-toc-title" class="sf-post-toc-title">
+              On this page
+            </p>
+            <ul>
+              {sections.map((section) => (
+                <li>
+                  <a href={`#${section.id}`}>{section.text}</a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </aside>
+      )
+    }
+    </div>
+  </article>
+
+  <DemoCTA />
+</Layout>
+
+<script>
+  // Highlights the section being read in the "On this page" list.
+  const toc = document.querySelector<HTMLElement>('[data-post-toc]');
+
+  if (toc) {
+    const links = Array.from(toc.querySelectorAll<HTMLAnchorElement>('a[href^="#"]'));
+    const targets = links.map((link) => document.getElementById(decodeURIComponent(link.hash.slice(1))));
+    let ticking = false;
+
+    const update = () => {
+      ticking = false;
+      // The current section is the last heading that has passed below the sticky header.
+      let current = -1;
+      targets.forEach((target, i) => {
+        if (target && target.getBoundingClientRect().top <= 140) current = i;
+      });
+      // At the very bottom of the page the last section may never reach the top.
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
+        const visible = targets.map((t) => !!t && t.getBoundingClientRect().top < window.innerHeight);
+        current = Math.max(current, visible.lastIndexOf(true));
+      }
+      links.forEach((link, i) => {
+        if (i === current) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      });
+    };
+
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(update);
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    update();
+  }
+</script>

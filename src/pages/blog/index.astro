@@ -1,0 +1,71 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import Mark from '~/components/sigmaflo/Mark.astro';
+
+import { BLOG_TITLE, BLOG_DESCRIPTION, absoluteUrl, formatDate, getPostPath, getPosts } from '~/utils/blog';
+
+const posts = await getPosts();
+
+const metadata = {
+  title: 'Blog',
+  description: BLOG_DESCRIPTION,
+  // An empty blog stays out of search results until the first post is published.
+  ...(posts.length === 0 ? { robots: { index: false, follow: true } } : {}),
+};
+
+const blogJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Blog',
+  name: BLOG_TITLE,
+  description: BLOG_DESCRIPTION,
+  url: absoluteUrl('/blog'),
+  blogPost: posts.map((post) => ({
+    '@type': 'BlogPosting',
+    headline: post.data.title,
+    url: absoluteUrl(getPostPath(post)),
+    datePublished: post.data.pubDate.toISOString(),
+  })),
+};
+---
+
+<Layout metadata={metadata}>
+  <Fragment slot="head">
+    <link rel="alternate" type="application/rss+xml" title={BLOG_TITLE} href="/rss.xml" />
+    <script type="application/ld+json" set:html={JSON.stringify(blogJsonLd)} />
+  </Fragment>
+
+  <section class="sf-hero" aria-labelledby="blog-title">
+    <div class="sf-container sf-hero-inner sf-hero-page">
+      <p class="sf-label"><Mark />Blog</p>
+      <h1 id="blog-title" class="sf-h1">Notes for <span class="sf-accent">finance teams.</span></h1>
+      <p class="sf-lede sf-hero-lede">{BLOG_DESCRIPTION}</p>
+    </div>
+  </section>
+
+  <section class="sf-post-index" aria-label="Posts">
+    <div class="sf-container sf-post-index-inner">
+      {
+        posts.length === 0 ? (
+          <p class="sf-lede">The first posts are on their way.</p>
+        ) : (
+          <ul class="sf-post-list">
+            {posts.map((post) => (
+              <li class="sf-post-item">
+                <p class="sf-post-meta">
+                  <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
+                  <span aria-hidden="true">·</span>
+                  <span>{post.data.author}</span>
+                  {post.data.draft && <span class="sf-post-draft">Draft</span>}
+                </p>
+                <h2 class="sf-post-item-title">
+                  <a href={getPostPath(post)}>{post.data.title}</a>
+                </h2>
+                <p class="sf-post-item-desc">{post.data.description}</p>
+              </li>
+            ))}
+          </ul>
+        )
+      }
+    </div>
+  </section>
+</Layout>

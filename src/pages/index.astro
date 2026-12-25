@@ -7,6 +7,9 @@ import Solution from '~/components/sigmaflo/Solution.astro';
 import Automates from '~/components/sigmaflo/Automates.astro';
 import DemoCTA from '~/components/sigmaflo/DemoCTA.astro';
 
+import { ORGANIZATION_JSON_LD, absoluteUrl } from '~/utils/blog';
+import { CONTACT_EMAIL } from '~/navigation';
+
 const metadata = {
   title: 'Sigmaflo | AI Finance Engineer: Your Workbooks, Automated',
   ignoreTitleTemplate: true,
@@ -14,9 +17,27 @@ const metadata = {
     'Sigmaflo builds and runs the automations your finance team needs, from daily transactions to the close, with review, audit trails and controls built in.',
   openGraph: { title: 'Sigmaflo: your workbooks, automated' },
 };
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { ...ORGANIZATION_JSON_LD, description: metadata.description, email: CONTACT_EMAIL },
+    {
+      '@type': 'WebSite',
+      '@id': absoluteUrl('/#website'),
+      name: ORGANIZATION_JSON_LD.name,
+      url: absoluteUrl('/'),
+      publisher: { '@id': ORGANIZATION_JSON_LD['@id'] },
+    },
+  ],
+};
 ---
 
 <Layout metadata={metadata}>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </Fragment>
+
   <Hero />
   <Problem />
   <Solution />

@@ -3,7 +3,8 @@ import Layout from '~/layouts/Layout.astro';
 import Header from '~/components/widgets/Header.astro';
 import Footer from '~/components/widgets/Footer.astro';
 
-import { headerData, footerData } from '~/navigation';
+import { headerData, footerData, BLOG_HREF } from '~/navigation';
+import { getPosts } from '~/utils/blog';
 
 import type { MetaData } from '~/types';
 
@@ -12,14 +13,24 @@ export interface Props {
 }
 
 const { metadata } = Astro.props;
+
+// The Blog link appears once there is at least one post to show.
+const showBlog = (await getPosts()).length > 0;
+const keep = (link: { href?: string }) => showBlog || link.href !== BLOG_HREF;
+
+const headerLinks = headerData.links.filter(keep);
+const footer = {
+  ...footerData,
+  links: footerData.links.map((group) => ({ ...group, links: group.links.filter(keep) })),
+};
 ---
 
 <Layout metadata={metadata}>
   <slot name="head" slot="head" />
   <slot name="announcement" />
-  <Header {...headerData} isSticky />
+  <Header {...headerData} links={headerLinks} isSticky />
   <main id="main" class="flex-1">
     <slot />
   </main>
-  <Footer {...footerData} />
+  <Footer {...footer} />
 </Layout>

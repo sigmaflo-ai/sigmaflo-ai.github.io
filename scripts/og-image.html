@@ -1,0 +1,220 @@
+<!doctype html>
+<!--
+  Social card template (1200x630) in the site's style. Not part of the built site.
+
+  Usage: run `npm run build` first (the fonts are read from dist/), then
+    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --hide-scrollbars \
+      --force-device-scale-factor=1 --window-size=1200,630 --screenshot=public/blog/<slug>.png \
+      "file://$PWD/scripts/og-image.html?title=...&hl=...&card=...&rows=A|B|C"
+
+  Parameters: label, title, hl (highlighted end of the headline), byline, card (card heading), rows (| separated).
+  If the font file names below stop matching dist/_astro/fonts after an Astro upgrade, update them.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      @font-face {
+        font-family: Inter;
+        src: url('../dist/_astro/fonts/bf8887ab33ce7a1e.woff2') format('woff2');
+        font-weight: 400 700;
+      }
+      @font-face {
+        font-family: Newsreader;
+        src: url('../dist/_astro/fonts/7958be14d56477d6.woff2') format('woff2');
+        font-weight: 400 600;
+      }
+      @font-face {
+        font-family: Newsreader;
+        src: url('../dist/_astro/fonts/c728506809b66a81.woff2') format('woff2');
+        font-weight: 400 600;
+        font-style: italic;
+      }
+      @font-face {
+        font-family: Outfit;
+        src: url('../dist/_astro/fonts/68a3f93923c43edb.woff2') format('woff2');
+        font-weight: 700;
+      }
+      @font-face {
+        font-family: Geist;
+        src: url('../dist/_astro/fonts/502b9851e13aed9b.woff2') format('woff2');
+        font-weight: 400 600;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      body {
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+        font-family: Inter, sans-serif;
+        color: #1c1b18;
+        background-color: #faf8f3;
+        background-image:
+          linear-gradient(90deg, rgba(250, 248, 243, 1) 0%, rgba(250, 248, 243, 0.75) 45%, rgba(250, 248, 243, 0) 100%),
+          radial-gradient(rgba(31, 79, 61, 0.2) 1px, transparent 1px);
+        background-size:
+          100% 100%,
+          22px 22px;
+      }
+      .frame {
+        height: 100%;
+        padding: 56px 64px;
+        display: grid;
+        grid-template-columns: 1fr 380px;
+        grid-template-rows: auto 1fr auto;
+        column-gap: 56px;
+      }
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-family: Outfit, sans-serif;
+        font-weight: 700;
+        font-size: 30px;
+        letter-spacing: -0.025em;
+        line-height: 1;
+      }
+      .text {
+        align-self: center;
+        display: flex;
+        flex-direction: column;
+        gap: 22px;
+      }
+      .label {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 15px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #2a6b52;
+      }
+      h1 {
+        font-family: Newsreader, serif;
+        font-weight: 500;
+        font-size: 66px;
+        line-height: 1.06;
+        letter-spacing: -0.02em;
+      }
+      .hl {
+        color: #1f4f3d;
+        font-style: italic;
+        white-space: nowrap;
+        background: linear-gradient(transparent 64%, #d6e8de 64%, #d6e8de 92%, transparent 92%);
+        padding: 0 0.08em;
+      }
+      .byline {
+        font-size: 19px;
+        color: #57544c;
+      }
+      .card {
+        grid-column: 2;
+        grid-row: 1 / span 3;
+        align-self: center;
+        font-family: Geist, sans-serif;
+        color: #171c20;
+        background: #fff;
+        border: 1px solid #d4d4cc;
+        border-radius: 10px;
+        box-shadow: 0 18px 40px rgba(28, 27, 24, 0.1);
+        overflow: hidden;
+      }
+      .card-head {
+        padding: 16px 20px;
+        font-size: 15px;
+        font-weight: 600;
+        background: #f9f9f6;
+        border-bottom: 1px solid #e6e6e0;
+      }
+      .row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 15px 20px;
+        font-size: 18px;
+        font-weight: 500;
+        border-bottom: 1px solid #e6e6e0;
+      }
+      .row:last-child {
+        border-bottom: 0;
+      }
+      .check {
+        flex: none;
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        background: #e8f5ee;
+        border: 1px solid #c5e8d4;
+        display: grid;
+        place-items: center;
+      }
+      .card:empty,
+      .hidden {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="frame">
+      <div class="logo">
+        <svg width="30" height="30" viewBox="0 0 16 16" fill="none">
+          <rect x="2" y="3" width="12" height="2.4" rx="0.6" fill="#171C20" opacity="0.36" />
+          <rect x="2" y="7" width="9" height="2.4" rx="0.6" fill="#171C20" opacity="0.66" />
+          <rect x="2" y="11" width="5" height="2.4" rx="0.6" fill="#171C20" />
+        </svg>
+        sigmaflo
+      </div>
+
+      <div class="text">
+        <p class="label">
+          <svg width="16" height="14" viewBox="0 0 22 18">
+            <rect x="0" y="0" width="22" height="4" rx="1" fill="currentColor" opacity="0.32" />
+            <rect x="0" y="7" width="16" height="4" rx="1" fill="currentColor" opacity="0.62" />
+            <rect x="0" y="14" width="10" height="4" rx="1" fill="currentColor" />
+          </svg>
+          <span id="label"></span>
+        </p>
+        <h1><span id="title"></span> <span class="hl" id="hl"></span></h1>
+      </div>
+
+      <p class="byline" id="byline"></p>
+
+      <div class="card" id="card"></div>
+    </div>
+
+    <script>
+      const p = new URLSearchParams(location.search);
+      const set = (id, value) => {
+        const el = document.getElementById(id);
+        if (value) el.textContent = value;
+        else el.classList.add('hidden');
+      };
+      set('label', p.get('label') || 'Blog');
+      set('title', p.get('title'));
+      set('hl', p.get('hl'));
+      set('byline', p.get('byline'));
+
+      const rows = (p.get('rows') || '').split('|').filter(Boolean);
+      const card = document.getElementById('card');
+      if (rows.length) {
+        const head = document.createElement('div');
+        head.className = 'card-head';
+        head.textContent = p.get('card') || '';
+        card.append(head);
+        for (const text of rows) {
+          const row = document.createElement('div');
+          row.className = 'row';
+          row.innerHTML =
+            '<span class="check"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="#2d5a45" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m2.5 6.2 2.4 2.4 4.6-5"/></svg></span>';
+          row.append(text);
+          card.append(row);
+        }
+      } else {
+        document.querySelector('.frame').style.gridTemplateColumns = '1fr';
+      }
+    </script>
+  </body>
+</html>
