@@ -1854,6 +1854,79 @@ body {
   padding-bottom: 88px;
 }
 
+.sf-post-faq {
+  margin-top: 64px;
+}
+.sf-post-faq-title {
+  margin: 0 0 16px;
+  font-family: var(--aw-font-heading);
+  font-weight: 500;
+  font-size: 26px;
+  line-height: 1.25;
+  color: var(--aw-text);
+}
+
+.sf-post-faq-title {
+  scroll-margin-top: 96px;
+}
+
+/* "On this page": beside the article on wide screens only */
+.sf-post-toc {
+  display: none;
+}
+@media (min-width: 1280px) {
+  .sf-post-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 808px) minmax(0, 1fr);
+  }
+  .sf-post-body {
+    grid-column: 2;
+    width: 100%;
+  }
+  .sf-post-toc {
+    display: block;
+    grid-column: 3;
+    padding: 56px 24px 88px 16px;
+  }
+  .sf-post-toc nav {
+    position: sticky;
+    top: 104px;
+    max-width: 220px;
+  }
+}
+.sf-post-toc-title {
+  margin: 0 0 12px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--aw-accent);
+}
+.sf-post-toc ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-left: 2px solid var(--aw-line);
+}
+.sf-post-toc a {
+  display: block;
+  margin-left: -2px;
+  padding: 7px 0 7px 14px;
+  border-left: 2px solid transparent;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--aw-muted);
+  text-decoration: none;
+}
+.sf-post-toc a:hover {
+  color: var(--aw-primary);
+}
+.sf-post-toc a[aria-current] {
+  color: var(--aw-primary);
+  font-weight: 600;
+  border-left-color: var(--aw-primary);
+}
+
 /* Markdown output */
 .sf-prose {
   font-size: 18px;

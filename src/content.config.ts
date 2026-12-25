@@ -18,7 +18,7 @@ const blog = defineCollection({
     image: z.string().optional(),
     imageAlt: z.string().optional(),
     keywords: z.array(z.string()).default([]),
-    /** Question and answer pairs that also appear in the post body. Emitted as FAQPage structured data. */
+    /** Question and answer pairs. Shown as a collapsed list at the end of the post and emitted as FAQPage structured data. */
     faqs: z.array(z.object({ q: z.string(), a: z.string() })).default([]),
     draft: z.boolean().default(false),
   }),

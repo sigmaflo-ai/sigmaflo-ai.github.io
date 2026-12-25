@@ -26,7 +26,15 @@ interface Props {
 
 const { post } = Astro.props;
 const { data } = post;
-const { Content } = await render(post);
+const { Content, headings } = await render(post);
+
+// "On this page": the post's main sections, shown beside the article on wide screens.
+const FAQ_ID = 'post-faq-title';
+const sections = [
+  ...headings.filter((h) => h.depth === 2).map((h) => ({ id: h.slug, text: h.text })),
+  ...(data.faqs.length ? [{ id: FAQ_ID, text: 'Frequently asked questions' }] : []),
+];
+const showToc = sections.length >= 3;
 
 const url = absoluteUrl(getPostPath(post));
 const imageUrl = data.image ? absoluteUrl(data.image) : undefined;
@@ -107,7 +115,6 @@ const jsonLd = { '@context': 'https://schema.org', '@graph': graph };
       <div class="sf-container sf-post-header-inner">
         <a class="sf-link sf-post-back" href={getPermalink('/blog')}>&larr; All posts</a>
         <h1 class="sf-post-title">{data.title}</h1>
-        <p class="sf-lede">{data.description}</p>
         <p class="sf-post-meta">
           <span>
             By {data.authorUrl ? <a href={data.authorUrl} rel="author">{data.author}</a> : data.author}{
@@ -131,12 +138,99 @@ const jsonLd = { '@context': 'https://schema.org', '@graph': graph };
       </div>
     </header>
 
+    <div class="sf-post-layout">
     <div class="sf-container sf-post-body">
       <div class="sf-prose">
         <Content />
       </div>
+
+      {
+        data.faqs.length > 0 && (
+          <section class="sf-post-faq" aria-labelledby="post-faq-title">
+            <h2 id={FAQ_ID} class="sf-post-faq-title">
+              Frequently asked questions
+            </h2>
+            <div class="sf-faq-list">
+              {data.faqs.map((faq) => (
+                <details class="sf-faq-item">
+                  <summary>
+                    <span class="sf-faq-q">{faq.q}</span>
+                    <span class="sf-faq-icon" aria-hidden="true">
+                      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
+                        <path d="M8 2v12M2 8h12" />
+                      </svg>
+                    </span>
+                  </summary>
+                  <div class="sf-faq-answer">
+                    <p>{faq.a}</p>
+                  </div>
+                </details>
+              ))}
+            </div>
+          </section>
+        )
+      }
+    </div>
+
+    {
+      showToc && (
+        <aside class="sf-post-toc">
+          <nav aria-labelledby="post-toc-title" data-post-toc>
+            <p id="post-toc-title" class="sf-post-toc-title">
+              On this page
+            </p>
+            <ul>
+              {sections.map((section) => (
+                <li>
+                  <a href={`#${section.id}`}>{section.text}</a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </aside>
+      )
+    }
     </div>
   </article>
 
   <DemoCTA />
 </Layout>
+
+<script>
+  // Highlights the section being read in the "On this page" list.
+  const toc = document.querySelector<HTMLElement>('[data-post-toc]');
+
+  if (toc) {
+    const links = Array.from(toc.querySelectorAll<HTMLAnchorElement>('a[href^="#"]'));
+    const targets = links.map((link) => document.getElementById(decodeURIComponent(link.hash.slice(1))));
+    let ticking = false;
+
+    const update = () => {
+      ticking = false;
+      // The current section is the last heading that has passed below the sticky header.
+      let current = -1;
+      targets.forEach((target, i) => {
+        if (target && target.getBoundingClientRect().top <= 140) current = i;
+      });
+      // At the very bottom of the page the last section may never reach the top.
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
+        const visible = targets.map((t) => !!t && t.getBoundingClientRect().top < window.innerHeight);
+        current = Math.max(current, visible.lastIndexOf(true));
+      }
+      links.forEach((link, i) => {
+        if (i === current) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      });
+    };
+
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(update);
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    update();
+  }
+</script>

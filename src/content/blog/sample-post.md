@@ -34,9 +34,3 @@ Body text with **bold**, _italic_, a [link](https://sigmaflo.ai) and `inline cod
 ```
 A code or formula block
 ```
-
-## Frequently asked questions
-
-### Is this post published?
-
-No. It is marked as a draft, so it appears in local preview only.
