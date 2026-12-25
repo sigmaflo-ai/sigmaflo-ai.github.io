@@ -54,7 +54,7 @@ The two conversations above are part of a wider pattern in my discussions with f
 
 These are individual experiences, not a representative survey. But they raise similar questions: who owns the workflow, how do we know a change won't break it, and can the firm deliver the same quality of financial work across more clients without increasing effort proportionally?
 
-There are similar observations elsewhere. In a [conversation with Jimmy](https://jimmysai.substack.com/p/angela-liu), Angela Liu described AI Finance Labs participants accumulating overlapping applications and skills and exploring governance, versioning and orchestration. This is another community's experience, not a measure of prevalence.
+There are similar observations elsewhere. In an [interview with Jimmy Chim for Jimmy's AI Guides](https://jimmysai.substack.com/p/angela-liu), Gaapsavvy founder Angela Liu described AI Finance Labs participants accumulating overlapping applications and skills and exploring governance, versioning and orchestration. This is another community's experience, not a measure of prevalence.
 
 ## Technical reliability is not financial reliability
 
