@@ -10,7 +10,9 @@ const createPath = (...params: string[]) => {
     .map((el) => trimSlash(el))
     .filter((el) => !!el)
     .join('/');
-  return '/' + paths + (SITE.trailingSlash && paths ? '/' : '');
+  const path = '/' + paths;
+  // The slash goes before any #hash or ?query: '/#problem' is unchanged, '/security#x' becomes '/security/#x'.
+  return SITE.trailingSlash ? path.replace(/^([^?#]*[^/?#])(?=[?#]|$)/, '$1/') : path;
 };
 
 const BASE_PATHNAME = SITE.base || '/';
