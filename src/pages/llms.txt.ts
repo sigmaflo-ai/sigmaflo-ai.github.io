@@ -1,5 +1,6 @@
 import { METADATA, SITE } from 'astrowind:config';
 import { absoluteUrl, getPostPath, getPosts } from '~/utils/blog';
+import { getPermalink } from '~/utils/permalinks';
 
 // A plain-text index of the site for AI assistants (llmstxt.org). Rebuilt on every deploy.
 export async function GET() {
@@ -13,10 +14,10 @@ export async function GET() {
     '## Pages',
     '',
     `- [Home](${absoluteUrl('/')}): What Sigmaflo does and how it works`,
-    `- [Security](${absoluteUrl('/security')}): Deployment, data handling, access controls and compliance`,
+    `- [Security](${absoluteUrl(getPermalink('/security'))}): Deployment, data handling, access controls and compliance`,
   ];
 
-  if (posts.length) lines.push(`- [Blog](${absoluteUrl('/blog')}): Writing for finance teams`);
+  if (posts.length) lines.push(`- [Blog](${absoluteUrl(getPermalink('/blog'))}): Writing for finance teams`);
 
   if (posts.length) {
     lines.push('', '## Blog posts', '');

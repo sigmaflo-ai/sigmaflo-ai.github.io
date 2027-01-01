@@ -9,7 +9,7 @@ export async function GET() {
     title: BLOG_TITLE,
     description: BLOG_DESCRIPTION,
     site: absoluteUrl('/'),
-    trailingSlash: false,
+    trailingSlash: true,
     items: posts.map((post) => ({
       title: post.data.title,
       description: post.data.description,

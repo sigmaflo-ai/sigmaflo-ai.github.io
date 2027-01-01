@@ -2,7 +2,8 @@ site:
   name: Sigmaflo
   site: 'https://sigmaflo.ai'
   base: '/'
-  trailingSlash: false
+  # GitHub Pages serves /blog/ and redirects /blog, so links and canonicals must end in a slash.
+  trailingSlash: true
 
 # Default SEO metadata
 metadata:

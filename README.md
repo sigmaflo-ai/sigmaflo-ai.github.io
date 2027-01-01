@@ -21,7 +21,7 @@ The repository's Pages source must be set to "GitHub Actions" (Settings → Page
 ## Blog
 
 Posts are Markdown files in `src/content/blog/`. The file name is the URL: `close-timeline.md` is served at
-`/blog/close-timeline`. The fields each post needs are defined in `src/content.config.ts`, and
+`/blog/close-timeline/`. The fields each post needs are defined in `src/content.config.ts`, and
 `src/content/blog/sample-post.md` shows them in use.
 
 Posts with `draft: true` appear in `npm run dev` only. Publishing a post also adds it to `/rss.xml`, `/llms.txt`
